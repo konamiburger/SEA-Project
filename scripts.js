@@ -243,8 +243,8 @@ let coffeeShops = [
 ];
 
 const searchInput = document.getElementById("search-input");
+const reverseSearchInput = document.getElementById("reverse-search-input")
 const sortDropdown = document.getElementById("sort-dropdown");
-
 // creating a copy of coffeeShops to avoid mutating the original array during sorting
 let filteredShops = [...coffeeShops];
 
@@ -294,6 +294,15 @@ searchInput.addEventListener("input", (event) => {
   showCards(filteredShops);
 });
 
+
+reverseSearchInput.addEventListener("input", (event) => {
+  const searchTerm = event.target.value.toLowerCase();
+  filteredShops = coffeeShops.filter(shop => {
+    return shop.name.toLowerCase().includes(searchTerm) === false;
+  });
+
+  showCards(filteredShops);
+});
 
 // sorting
 sortDropdown.addEventListener("change", (event) => {
